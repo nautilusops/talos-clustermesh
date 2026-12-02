@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Inter, 'Segoe UI', Arial, sans-serif">
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="30" y="45" font-size="24" font-weight="700" fill="#1f2530">Какие порты открыть</text>
+
+  <!-- sites -->
+  <rect x="30" y="80" width="230" height="300" rx="14" fill="#fdf1f3" stroke="#d50c2d" stroke-width="2"/>
+  <text x="145" y="115" font-size="20" font-weight="700" fill="#d50c2d" text-anchor="middle">Hetzner</text>
+  <text x="145" y="142" font-size="16" fill="#3b4250" text-anchor="middle">ноды 10.10.0.0/24</text>
+  <rect x="940" y="80" width="230" height="300" rx="14" fill="#eef4ff" stroke="#0069ff" stroke-width="2"/>
+  <text x="1055" y="115" font-size="20" font-weight="700" fill="#0069ff" text-anchor="middle">DigitalOcean</text>
+  <text x="1055" y="142" font-size="16" fill="#3b4250" text-anchor="middle">ноды 10.20.0.0/20</text>
+
+  <rect x="60" y="170" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="145" y="195" font-size="16" text-anchor="middle" fill="#1f2530">hz-cp-1</text>
+  <rect x="60" y="218" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="145" y="243" font-size="16" text-anchor="middle" fill="#1f2530">hz-w-1</text>
+  <rect x="60" y="266" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="145" y="291" font-size="16" text-anchor="middle" fill="#1f2530">hz-w-2</text>
+  <rect x="60" y="320" width="170" height="38" rx="8" fill="#fff" stroke="#d50c2d" stroke-width="2"/><text x="145" y="345" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2530">gw-hz</text>
+  <rect x="970" y="170" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="1055" y="195" font-size="16" text-anchor="middle" fill="#1f2530">do-cp-1</text>
+  <rect x="970" y="218" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="1055" y="243" font-size="16" text-anchor="middle" fill="#1f2530">do-w-1</text>
+  <rect x="970" y="266" width="170" height="38" rx="8" fill="#fff" stroke="#c9ced6"/><text x="1055" y="291" font-size="16" text-anchor="middle" fill="#1f2530">do-w-2</text>
+  <rect x="970" y="320" width="170" height="38" rx="8" fill="#fff" stroke="#0069ff" stroke-width="2"/><text x="1055" y="345" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2530">gw-do</text>
+  <!-- table header -->
+  <g font-size="16" fill="#5b6472" font-weight="600">
+    <text x="290" y="100">Порт</text>
+    <text x="420" y="100">Что</text>
+    <text x="700" y="100">Кто с кем</text>
+  </g>
+  <line x1="285" y1="110" x2="915" y2="110" stroke="#c9ced6"/>
+
+  <g font-size="17" fill="#1f2530">
+    <text x="290" y="150" font-weight="600">TCP 32379</text>
+    <text x="420" y="150">clustermesh-apiserver</text>
+    <text x="700" y="150">ноды - ноды, по туннелю</text>
+    <line x1="285" y1="168" x2="915" y2="168" stroke="#eef0f3"/>
+
+    <text x="290" y="200" font-weight="600">UDP 8472</text>
+    <text x="420" y="200">VXLAN Cilium</text>
+    <text x="700" y="200">ноды - ноды, по туннелю</text>
+    <line x1="285" y1="218" x2="915" y2="218" stroke="#eef0f3"/>
+
+    <text x="290" y="250" font-weight="600">TCP 4240</text>
+    <text x="420" y="250">cilium-health</text>
+    <text x="700" y="250">ноды - ноды, по туннелю</text>
+    <line x1="285" y1="268" x2="915" y2="268" stroke="#eef0f3"/>
+
+    <text x="290" y="300" font-weight="600">UDP 51820</text>
+    <text x="420" y="300">WireGuard</text>
+    <text x="700" y="300">шлюз - шлюз, интернет</text>
+  </g>
+
+  <!-- arrows between sites -->
+  
+
+  <!-- admin access -->
+  <rect x="30" y="410" width="1140" height="120" rx="14" fill="#f5f6f8" stroke="#c9ced6"/>
+  <text x="50" y="445" font-size="18" font-weight="700" fill="#1f2530">Снаружи, на публичные адреса</text>
+  <g font-size="17" fill="#1f2530">
+    <text x="50" y="478"><tspan font-weight="600">TCP 50000</tspan> Talos API и <tspan font-weight="600">TCP 6443</tspan> Kubernetes API - только с IP админа</text>
+    <text x="50" y="508"><tspan font-weight="600">UDP 51820</tspan> на шлюзах - всем: без ключа пира WireGuard не отвечает. Остальное закрыто.</text>
+  </g>
+
+  <text x="600" y="398" font-size="15" fill="#5b6472" text-anchor="middle">Hetzner частную сеть не фильтрует, в DigitalOcean правила для своей VPC и подсети соседа нужны явно</text>
+</svg>

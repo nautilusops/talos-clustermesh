@@ -1,0 +1,50 @@
+#cloud-config
+# ASCII only: DigitalOcean mangles UTF-8 in user_data and cloud-init drops the whole file.
+# Site-to-site gateway: WireGuard to the other site, plain routing (no NAT) between private network and tunnel.
+package_update: true
+packages:
+  - wireguard
+write_files:
+%{ if private_dhcp ~}
+  # Hetzner: Ubuntu leaves the private network NIC down, DHCP gives it 10.0.0.0/8 via 10.0.0.1
+  - path: /etc/netplan/60-private.yaml
+    permissions: "0600"
+    content: |
+      network:
+        version: 2
+        ethernets:
+          private:
+            match:
+              name: "enp*"
+            dhcp4: true
+%{ endif ~}
+  - path: /etc/sysctl.d/90-wg-gateway.conf
+    content: |
+      net.ipv4.ip_forward = 1
+      net.ipv4.conf.all.rp_filter = 0
+      net.ipv4.conf.default.rp_filter = 0
+  - path: /etc/wireguard/wg0.conf
+    permissions: "0600"
+    content: |
+      [Interface]
+      Address = ${tunnel_ip}/30
+      ListenPort = ${port}
+      PrivateKey = ${private_key}
+      MTU = 1420
+      # keep TCP between sites below tunnel MTU
+      PostUp = iptables -t mangle -A FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu
+      PostDown = iptables -t mangle -D FORWARD -p tcp --tcp-flags SYN,RST SYN -j TCPMSS --clamp-mss-to-pmtu
+
+      [Peer]
+      PublicKey = ${peer_public_key}
+%{ if peer_endpoint != "" ~}
+      Endpoint = ${peer_endpoint}
+%{ endif ~}
+      AllowedIPs = ${join(", ", allowed_ips)}
+      PersistentKeepalive = 25
+runcmd:
+%{ if private_dhcp ~}
+  - netplan apply
+%{ endif ~}
+  - sysctl --system
+  - systemctl enable --now wg-quick@wg0

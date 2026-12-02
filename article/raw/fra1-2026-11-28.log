@@ -1,0 +1,12 @@
+default via 10.244.2.37 dev eth0 mtu 1370 
+-- pod-pod fra1
+rtt min/avg/max/mdev = 7.332/8.103/11.581/0.720 ms
+-- 1342
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+-- 1343
+2 packets transmitted, 0 received, +2 errors, 100% packet loss, time 1016ms
+-- iperf
+[  5]   0.00-15.01  sec   433 MBytes   242 Mbits/sec                  receiver
+[SUM]   0.00-15.04  sec  1003 MBytes   559 Mbits/sec                  receiver
+-- gw-gw fra1
+rtt min/avg/max/mdev = 5.644/5.986/6.640/0.214 ms

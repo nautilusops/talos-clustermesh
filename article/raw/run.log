@@ -1,0 +1,178 @@
+
+########## health (23:38:19)
+NAME      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE          KERNEL-VERSION          CONTAINER-RUNTIME
+hz-cp-1   Ready    control-plane   8m36s   v1.36.7   10.10.0.11    <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+hz-w-1    Ready    <none>          8m31s   v1.36.7   10.10.0.21    <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+hz-w-2    Ready    <none>          8m34s   v1.36.7   10.10.0.22    <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+[33m    /¯¯\
+[36m /¯¯[33m\__/[32m¯¯\[0m    Cilium:             [32mOK[0m
+[36m \__[31m/¯¯\[32m__/[0m    Operator:           [32mOK[0m
+[32m /¯¯[31m\__/[35m¯¯\[0m    Envoy DaemonSet:    [32mOK[0m
+[32m \__[34m/¯¯\[35m__/[0m    Hubble Relay:       [36mdisabled[0m
+[34m[34m[34m    \__/[0m       ClusterMesh:        [32mOK[0m
+
+DaemonSet              cilium                   Desired: 3, Ready: [32m3/3[0m, Available: [32m3/3[0m
+DaemonSet              cilium-envoy             Desired: 3, Ready: [32m3/3[0m, Available: [32m3/3[0m
+Deployment             cilium-operator          Desired: 2, Ready: [32m2/2[0m, Available: [32m2/2[0m
+Deployment             clustermesh-apiserver    Desired: 1, Ready: [32m1/1[0m, Available: [32m1/1[0m
+Containers:            cilium                   Running: [32m3[0m
+                       cilium-envoy             Running: [32m3[0m
+                       cilium-operator          Running: [32m2[0m
+                       clustermesh-apiserver    Running: [32m1[0m
+                       hubble-relay             
+Cluster Pods:          3/3 managed by Cilium
+Helm chart version:    
+Image versions         cilium                   quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526: 3
+                       cilium-envoy             quay.io/cilium/cilium-envoy:v1.39.6-1794557904-dee711ff0e84b106edd0abcdd71961af1b870359@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7: 3
+                       cilium-operator          quay.io/cilium/operator-generic:v1.20.5@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4: 2
+                       clustermesh-apiserver    quay.io/cilium/clustermesh-apiserver:v1.20.5@sha256:2c56909601bee74abaa5398916f6be6d6f7b9a0f8472a37d1a7a9853d3f1cc69: 3
+NAME      STATUS   ROLES           AGE     VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE          KERNEL-VERSION          CONTAINER-RUNTIME
+do-cp-1   Ready    control-plane   8m49s   v1.36.7   10.21.0.4     <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+do-w-1    Ready    <none>          8m44s   v1.36.7   10.21.0.3     <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+do-w-2    Ready    <none>          8m44s   v1.36.7   10.21.0.5     <none>        Talos (v1.14.7)   6.18.65-talos (amd64)   containerd://2.3.7
+[33m    /¯¯\
+[36m /¯¯[33m\__/[32m¯¯\[0m    Cilium:             [32mOK[0m
+[36m \__[31m/¯¯\[32m__/[0m    Operator:           [32mOK[0m
+[32m /¯¯[31m\__/[35m¯¯\[0m    Envoy DaemonSet:    [32mOK[0m
+[32m \__[34m/¯¯\[35m__/[0m    Hubble Relay:       [36mdisabled[0m
+[34m[34m[34m    \__/[0m       ClusterMesh:        [32mOK[0m
+
+DaemonSet              cilium                   Desired: 3, Ready: [32m3/3[0m, Available: [32m3/3[0m
+DaemonSet              cilium-envoy             Desired: 3, Ready: [32m3/3[0m, Available: [32m3/3[0m
+Deployment             cilium-operator          Desired: 2, Ready: [32m2/2[0m, Available: [32m2/2[0m
+Deployment             clustermesh-apiserver    Desired: 1, Ready: [32m1/1[0m, Available: [32m1/1[0m
+Containers:            cilium                   Running: [32m3[0m
+                       cilium-envoy             Running: [32m3[0m
+                       cilium-operator          Running: [32m2[0m
+                       clustermesh-apiserver    Running: [32m1[0m
+                       hubble-relay             
+Cluster Pods:          3/3 managed by Cilium
+Helm chart version:    
+Image versions         cilium                   quay.io/cilium/cilium:v1.20.5@sha256:aa72499f075ad729947ea91b026218aceba24f1a8e4534bf36b8368c7c561526: 3
+                       cilium-envoy             quay.io/cilium/cilium-envoy:v1.39.6-1794557904-dee711ff0e84b106edd0abcdd71961af1b870359@sha256:bdef13043ebaa7b9dcd8e3a86be41080bb5369e017cd759a12daf89e2b8fafe7: 3
+                       cilium-operator          quay.io/cilium/operator-generic:v1.20.5@sha256:c6e7de6665aa9701db86c4fe46828a75a0d167afe084a9ffb5bce34b2c4fa8c4: 2
+                       clustermesh-apiserver    quay.io/cilium/clustermesh-apiserver:v1.20.5@sha256:2c56909601bee74abaa5398916f6be6d6f7b9a0f8472a37d1a7a9853d3f1cc69: 3
+⚠️  Service type NodePort detected! Service may fail when nodes are removed from the cluster!
+✅ Service "clustermesh-apiserver" of type "NodePort" found
+✅ Cluster access information is available:
+  - 10.10.0.11:32379
+✅ Deployment clustermesh-apiserver is ready
+ℹ️  KVStoreMesh is enabled
+
+✅ All 3 nodes are connected to all clusters [min:1 / avg:1.0 / max:1]
+✅ All 1 KVStoreMesh replicas are connected to all clusters [min:1 / avg:1.0 / max:1]
+
+🔌 Cluster Connections:
+  - do: 3/3 configured, 3/3 connected - KVStoreMesh: 1/1 configured, 1/1 connected
+
+⚠️  Service type NodePort detected! Service may fail when nodes are removed from the cluster!
+✅ Service "clustermesh-apiserver" of type "NodePort" found
+✅ Cluster access information is available:
+  - 10.21.0.4:32379
+✅ Deployment clustermesh-apiserver is ready
+ℹ️  KVStoreMesh is enabled
+
+✅ All 3 nodes are connected to all clusters [min:1 / avg:1.0 / max:1]
+✅ All 1 KVStoreMesh replicas are connected to all clusters [min:1 / avg:1.0 / max:1]
+
+🔌 Cluster Connections:
+  - hz: 3/3 configured, 3/3 connected - KVStoreMesh: 1/1 configured, 1/1 connected
+
+
+########## deploy (23:38:56)
+namespace/mesh-test created
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "whoami" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "whoami" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "whoami" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "whoami" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/echo created
+service/echo created
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "netshoot" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "netshoot" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "netshoot" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "netshoot" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/tools created
+namespace/mesh-test created
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "whoami" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "whoami" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "whoami" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "whoami" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/echo created
+service/echo created
+Warning: would violate PodSecurity "restricted:latest": allowPrivilegeEscalation != false (container "netshoot" must set securityContext.allowPrivilegeEscalation=false), unrestricted capabilities (container "netshoot" must set securityContext.capabilities.drop=["ALL"]), runAsNonRoot != true (pod or container "netshoot" must set securityContext.runAsNonRoot=true), seccompProfile (pod or container "netshoot" must set securityContext.seccompProfile.type to "RuntimeDefault" or "Localhost")
+deployment.apps/tools created
+deployment "echo" successfully rolled out
+Waiting for deployment "tools" rollout to finish: 0 of 1 updated replicas are available...
+deployment "tools" successfully rolled out
+deployment "echo" successfully rolled out
+Waiting for deployment "tools" rollout to finish: 0 of 1 updated replicas are available...
+deployment "tools" successfully rolled out
+NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE     NOMINATED NODE   READINESS GATES
+echo-7698b9cd96-7hft7   1/1     Running   0          24s   10.244.1.176   hz-w-2   <none>           <none>
+echo-7698b9cd96-smf2l   1/1     Running   0          24s   10.244.2.57    hz-w-1   <none>           <none>
+tools-889944c89-j79dv   1/1     Running   0          23s   10.244.2.106   hz-w-1   <none>           <none>
+NAME                    READY   STATUS    RESTARTS   AGE   IP             NODE     NOMINATED NODE   READINESS GATES
+echo-7698b9cd96-pbp6t   1/1     Running   0          20s   10.245.1.49    do-w-2   <none>           <none>
+echo-7698b9cd96-zs5q6   1/1     Running   0          20s   10.245.2.109   do-w-1   <none>           <none>
+tools-889944c89-x52s9   1/1     Running   0          19s   10.245.1.172   do-w-2   <none>           <none>
+tools hz=10.244.2.106 do=10.245.1.172
+
+########## globalservice from hz (23:39:31)
+      4 Hostname: echo-7698b9cd96-7hft7
+     10 Hostname: echo-7698b9cd96-pbp6t
+     15 Hostname: echo-7698b9cd96-smf2l
+     11 Hostname: echo-7698b9cd96-zs5q6
+
+########## globalservice from do (23:39:35)
+      8 Hostname: echo-7698b9cd96-7hft7
+      8 Hostname: echo-7698b9cd96-pbp6t
+     11 Hostname: echo-7698b9cd96-smf2l
+     13 Hostname: echo-7698b9cd96-zs5q6
+
+########## service list hz (23:39:38)
+11   10.105.198.155:80/TCP    ClusterIP      1 => 10.244.1.176:80/TCP (active)     
+                                             2 => 10.244.2.57:80/TCP (active)      
+                                             3 => 10.245.1.49:80/TCP (active)      
+                                             4 => 10.245.2.109:80/TCP (active)     
+
+########## latency pod-to-pod hz-do (23:39:41)
+30 packets transmitted, 30 received, 0% packet loss, time 5815ms
+rtt min/avg/max/mdev = 14.701/15.405/17.645/0.521 ms
+
+########## latency pod-to-pod inside hz (23:39:49)
+30 packets transmitted, 30 received, 0% packet loss, time 5906ms
+rtt min/avg/max/mdev = 0.560/0.758/1.286/0.161 ms
+
+########## http latency hz-do (23:39:58)
+min 0.031664 median 0.034840 max 0.043255
+
+########## mtu (23:40:03)
+17: eth0@if18: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1370 qdisc noqueue state UP mode DEFAULT group default \    link/ether 22:00:de:5f:3c:16 brd ff:ff:ff:ff:ff:ff link-netnsid 0\    altname cilium_cni:eth0
+-- size 1342
+
+command terminated with exit code 1
+-- size 1343
+
+command terminated with exit code 1
+-- size 1400
+
+command terminated with exit code 1
+
+########## iperf hz-do pod-to-pod (23:40:17)
+[  5]   0.00-15.00  sec   768 MBytes   430 Mbits/sec  369            sender
+[  5]   0.00-15.02  sec   766 MBytes   428 Mbits/sec                  receiver
+
+iperf Done.
+[SUM]   0.00-15.00  sec  1.05 GBytes   600 Mbits/sec  2155             sender
+[SUM]   0.00-15.02  sec  1.04 GBytes   594 Mbits/sec                  receiver
+
+iperf Done.
+[  5]   0.00-15.02  sec   923 MBytes   515 Mbits/sec  1107            sender
+[  5]   0.00-15.00  sec   920 MBytes   514 Mbits/sec                  receiver
+
+iperf Done.
+
+########## iperf gw-gw through tunnel and over internet (23:41:09)
+-- tunnel (192.168.99.2)
+[  5]   0.00-15.01  sec   499 MBytes   279 Mbits/sec                  receiver
+
+iperf Done.
+-- internet (public)
+iperf3: error - unable to connect to server - server may have stopped running or use a different port, firewall issue, etc.: Connection timed out
+-- gw ping tunnel
+rtt min/avg/max/mdev = 12.899/13.194/13.590/0.162 ms
+-- gw cpu
+1
+               total        used        free      shared  buff/cache   available
+Mem:             458         180         104           4         197         277

@@ -1,0 +1,54 @@
+hz pods:
+pod/echo-7698b9cd96-7hft7
+pod/echo-7698b9cd96-smf2l
+do pods:
+pod/echo-7698b9cd96-pbp6t
+pod/echo-7698b9cd96-zs5q6
+
+########## 1. hz echo scaled to 0 - all traffic must go to do (23:46:32)
+deployment.apps/echo scaled
+      9 Hostname: echo-7698b9cd96-pbp6t
+     11 Hostname: echo-7698b9cd96-zs5q6
+deployment.apps/echo scaled
+deployment "echo" successfully rolled out
+
+########## 2. tunnel down on gw-hz - what does hz see (23:46:48)
+-- t+0s
+      8 FAIL
+      4 Hostname: echo-7698b9cd96-4rtc9
+      8 Hostname: echo-7698b9cd96-d2vx4
+-- t+38s
+     10 FAIL
+      1 Hostname: echo-7698b9cd96-4rtc9
+      9 Hostname: echo-7698b9cd96-d2vx4
+-- t+81s
+      8 FAIL
+      5 Hostname: echo-7698b9cd96-4rtc9
+      7 Hostname: echo-7698b9cd96-d2vx4
+-- t+119s
+      9 FAIL
+      8 Hostname: echo-7698b9cd96-4rtc9
+      3 Hostname: echo-7698b9cd96-d2vx4
+-- t+160s
+     12 FAIL
+      6 Hostname: echo-7698b9cd96-4rtc9
+      2 Hostname: echo-7698b9cd96-d2vx4
+-- t+206s
+     11 FAIL
+      7 Hostname: echo-7698b9cd96-4rtc9
+      2 Hostname: echo-7698b9cd96-d2vx4
+⚠️  1/1 KVStoreMesh replicas are not connected to all clusters [min:0 / avg:0.0 / max:0]
+
+🔌 Cluster Connections:
+  - do: 3/3 configured, 3/3 connected - KVStoreMesh: 1/1 configured, 0/1 connected
+
+❌ 1 Errors:
+  ❌ clustermesh-apiserver-7ffbcf68cd-l22kj is not connected to cluster do: Waiting for initial connection to be established
+     💡 Run 'kubectl exec -it -n kube-system clustermesh-apiserver-7ffbcf68cd-l22kj -c kvstoremesh -- /usr/bin/clustermesh-apiserver kvstoremesh-dbg troubleshoot do' to investigate the cause
+
+########## 3. tunnel back up - recovery (23:51:12)
+mesh reconnected after 10s
+     10 Hostname: echo-7698b9cd96-4rtc9
+      1 Hostname: echo-7698b9cd96-d2vx4
+      5 Hostname: echo-7698b9cd96-pbp6t
+      4 Hostname: echo-7698b9cd96-zs5q6
